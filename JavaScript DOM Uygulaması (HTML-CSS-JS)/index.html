@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ürün Yönetim Sistemi - DOM Pratiği</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🛍️ Ürün Yönetim Sistemi</h1>
+            <p class="subtitle">DOM Manipülasyonu & Backend Entegrasyonu Pratik Projesi</p>
+        </header>
+
+        <!-- Statistics Cards -->
+        <div class="stats-container">
+            <div class="stat-card">
+                <h3>Toplam Ürün</h3>
+                <p class="stat-number" id="totalProducts">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Toplam Değer</h3>
+                <p class="stat-number" id="totalValue">₺0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Ortalama Fiyat</h3>
+                <p class="stat-number" id="avgPrice">₺0</p>
+            </div>
+        </div>
+
+        <!-- Add Product Form -->
+        <div class="form-container">
+            <h2>Yeni Ürün Ekle</h2>
+            <form id="productForm">
+                <div class="form-group">
+                    <label for="productName">Ürün Adı</label>
+                    <input type="text" id="productName" placeholder="Örn: Laptop" required>
+                </div>
+                <div class="form-group">
+                    <label for="productPrice">Fiyat (₺)</label>
+                    <input type="number" id="productPrice" placeholder="Örn: 15000" required>
+                </div>
+                <div class="form-group">
+                    <label for="productCategory">Kategori</label>
+                    <select id="productCategory" required>
+                        <option value="">Kategori Seçin</option>
+                        <option value="elektronik">Elektronik</option>
+                        <option value="giyim">Giyim</option>
+                        <option value="kitap">Kitap</option>
+                        <option value="ev">Ev & Yaşam</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="productStock">Stok Adedi</label>
+                    <input type="number" id="productStock" placeholder="Örn: 50" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Ürün Ekle</button>
+            </form>
+        </div>
+
+        <!-- Filter and Search -->
+        <div class="filter-container">
+            <h2>Ürünleri Filtrele</h2>
+            <div class="filter-controls">
+                <input type="text" id="searchInput" placeholder="🔍 Ürün ara..." class="search-input">
+                <select id="categoryFilter" class="filter-select">
+                    <option value="">Tüm Kategoriler</option>
+                    <option value="elektronik">Elektronik</option>
+                    <option value="giyim">Giyim</option>
+                    <option value="kitap">Kitap</option>
+                    <option value="ev">Ev & Yaşam</option>
+                </select>
+                <select id="sortFilter" class="filter-select">
+                    <option value="">Sıralama</option>
+                    <option value="name-asc">İsim (A-Z)</option>
+                    <option value="name-desc">İsim (Z-A)</option>
+                    <option value="price-asc">Fiyat (Düşük-Yüksek)</option>
+                    <option value="price-desc">Fiyat (Yüksek-Düşük)</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Products List -->
+        <div class="products-section">
+            <div class="section-header">
+                <h2>Ürün Listesi</h2>
+                <button id="loadProducts" class="btn btn-secondary">Backend'den Yükle</button>
+            </div>
+            
+            <!-- Loading Spinner -->
+            <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+                <div class="spinner"></div>
+                <p>Yükleniyor...</p>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="productsGrid" class="products-grid">
+                <!-- Ürünler buraya dinamik olarak eklenecek -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="empty-state">
+                <p>📦 Henüz ürün yok. Backend'den yükle veya yeni ürün ekle!</p>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast"></div>
+    </div>
+
+    <!-- JavaScript dosyası -->
+    <script src="app.js"></script>
+</body>
+</html>
